@@ -21,11 +21,15 @@ export async function getFeedback(): Promise<Feedback[]> {
 export async function addFeedback(name: string, message: string) {
   const items = await getFeedback();
 
-  items.push({
+  const item = {
     id: Date.now(),
     name,
     message,
-  });
+  };
+
+  items.push(item);
 
   await writeFile(file, JSON.stringify(items, null, 2));
+
+  return item;
 }
