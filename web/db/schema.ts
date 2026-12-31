@@ -1,3 +1,4 @@
+
 import { pgTable, serial, text, integer, timestamp, unique, check, index } from "drizzle-orm/pg-core";
 import { relations, sql } from "drizzle-orm";
 
@@ -14,6 +15,14 @@ export const slots = pgTable(
   (t) => [check("capacity_positive", sql`${t.capacity} > 0`)],
 );
 
+export const users = pgTable("users", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull(),
+  email: text("email").notNull().unique(),
+  passwordHash: text("password_hash").notNull(),
+  role: text("role").notNull().default("student"),
+});
+
 export const bookings = pgTable(
   "bookings",
   {
@@ -22,6 +31,7 @@ export const bookings = pgTable(
       .notNull()
       .references(() => slots.id),
     student: text("student").notNull(),
+    userId: integer("user_id").references(() => users.id),
   },
   (t) => [unique("one_booking_per_student").on(t.slotId, t.student)],
 );
@@ -45,13 +55,6 @@ export const bookingsRelations = relations(bookings, ({ one }) => ({
   slot: one(slots, { fields: [bookings.slotId], references: [slots.id] }),
 }));
 
-export const users = pgTable("users", {
-  id: serial("id").primaryKey(),
-  name: text("name").notNull(),
-  email: text("email").notNull().unique(),
-  passwordHash: text("password_hash").notNull(),
-});
-
 export const sessions = pgTable("sessions", {
   id: text("id").primaryKey(),
   userId: integer("user_id")
@@ -61,3 +64,16 @@ export const sessions = pgTable("sessions", {
     withTimezone: true,
   }).notNull(),
 });
+
+export const studyGroups = pgTable(
+  "study_groups",
+  {
+    id: serial("id").primaryKey(),
+    subject: text("subject").notNull(),
+    topic: text("topic").notNull(),
+    description: text("description").notNull(),
+    seats: integer("seats").notNull(),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+  },
+  (t) => [check("seats_positive", sql`${t.seats} > 0`)],
+);

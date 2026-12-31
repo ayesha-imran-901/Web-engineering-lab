@@ -1,3 +1,4 @@
+
 import { createHash, randomBytes } from "node:crypto";
 import { cookies } from "next/headers";
 import { eq } from "drizzle-orm";
@@ -35,8 +36,10 @@ export async function getCurrentUser() {
 
   const [row] = await db
     .select({
+      id: users.id,
       name: users.name,
       email: users.email,
+      role: users.role,
       expiresAt: sessions.expiresAt,
     })
     .from(sessions)

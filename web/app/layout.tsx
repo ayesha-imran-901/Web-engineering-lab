@@ -4,8 +4,8 @@ import Link from "next/link";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Web Engineering Lab",
-  description: "Office hours and feedback",
+  title: "Study Group Finder",
+  description: "Find and join study groups.",
 };
 
 export default function RootLayout({
@@ -20,6 +20,7 @@ export default function RootLayout({
         <header>
           <nav>
             <Link href="/">Home</Link>
+            <Link href="/add">Add Study Group</Link>
             <Link href="/office-hours">Office Hours</Link>
             <Link href="/feedback">Feedback</Link>
             <Link href="/register">Register</Link>

@@ -22,6 +22,20 @@
       "when": 1798126925073,
       "tag": "0002_auth",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798600878621,
+      "tag": "0003_study_groups",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798638022121,
+      "tag": "0004_roles",
+      "breakpoints": true
     }
   ]
 }
